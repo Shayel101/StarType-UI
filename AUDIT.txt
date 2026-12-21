@@ -1,0 +1,76 @@
+StarType UI — revision audit
+Date: 2026-11-28 (Asia/Shanghai)
+Scope: local interface revisions, scientific demonstrations, shared-project database and deployment packaging.
+
+DELIVERED
+- Top-right Share control and Discover collaboration diagram.
+- Icon-only appearance control with hover/focus label and White, Dark and Gradient choices.
+- Footer contains the requested copyright only; previous footer branding and Share Workspace control removed.
+- Compact Agent button supports pointer dragging and Alt + arrow keys, retains its position and opens a right-side panel.
+- Three independent synthetic demonstrations: PMS, EB and EB-PMS. Evidence and Agent target context follow the selected dataset.
+- Shared-project implementation: owner/editor/viewer roles, one-use seven-day invitation links, invitation revocation, membership removal, synchronized saved revisions, optimistic conflict protection and draft export/recovery.
+
+VALIDATED
+- Node 22: all 12 automated tests passed.
+- Production Vite build passed after final source changes.
+- npm audit: zero known vulnerabilities at this check. Raw result: dependency-audit.json.
+- Embedded PostgreSQL executed the collaboration migration twice to check rerun behavior.
+- Database permission tests: nonmembers cannot read project data or self-add membership; viewers cannot write or invite; editors can save; invitation links cannot be reused; revoked invitations fail; removed members lose reads; anonymous callers cannot accept invitations; stale revision saves fail rather than overwrite a newer save.
+- Snapshot validation is stable across re-encoding; complete project drafts restore datasets and reviews under new IDs.
+- Regression tests cover phase folding, known-period recovery, numeric/quality handling, CSV/ZIP/FITS import, bundle integrity and mocked AI gateway boundaries.
+- Browser: Share entry and setup-required state, appearance switching, all three result demos, matching Agent context, keyboard repositioning, pointer drag without opening the panel, and click-to-open panel behavior were checked.
+- Browser: mobile header and diagram inspected; document client width and scroll width both 375px at a 390px viewport. Hub/reviewer boxes have a clear gap after the spacing correction. Footer contains only the copyright. No application console errors were observed.
+
+DEPLOYMENT AND VERIFICATION LIMITS
+- Live collaboration requires the existing Supabase account configuration plus supabase/collaboration.sql installed in that Supabase project. No external database changes or deployment were performed.
+- Tests use embedded PostgreSQL with simulated auth identities. A two-account browser test against hosted Supabase, including Realtime transport and OAuth, remains required after configuration.
+- Shared collaboration synchronizes saved revisions, not individual keystrokes. Conflicts preserve the current tab draft and require export/reconciliation; there is no automatic merge.
+- Full project limit: 25 datasets and 4 MB JSON. Unsaved shared drafts are held in the current tab; save or export before signing out.
+- Google/email sign-in and live AI provider calls still require user service credentials. The AI Worker was unchanged in this revision; its previous dry-run check passed.
+- Demo data/scores are illustrative. EB does not imply youth; PMS variability alone does not establish youth. Uploaded targets remain unclassified until the research backend is connected.
+- No comprehensive penetration, accessibility, load or cross-browser audit was performed. The browser checks used the available in-app browser.
+
+REPRODUCE (Node >=22.12.0)
+npm ci
+npm test
+npm run build
+npm audit
+
+See README.md for account, shared-project, AI and GitHub Pages deployment steps.
+
+AUDITED FILE HASHES (SHA-256)
+package-lock.json: 0cab3055d051a2333707be4850eab626a3f337baf5687d7714a512f36a4a9298
+supabase/collaboration.sql: 56486df0bd08952331fddd4995b0f65fe3f2498a67a46ba6602de5eb83775c4f
+src/collaboration.js: 5a73bb83e41c266cc2a11229209b57ed6d2adf91ba2692091afa8b69484d747a
+src/project-state.js: f26ffebc110917808385339be5bc1e49bd1955def6dcb8e304f5d6f5ad295cc0
+src/main.js: 961419be8de89b0a15f15229f5ab2257d774f57d2fb2fe5fdd4c3b77b2c0ca2c
+
+2026-11-29 project navigation revision
+PASS: npm test — 15 tests, zero failures.
+PASS: npm run build — production bundle generated.
+Added assertions: separate project persistence, stale revision rejection, trash restoration, rename/archive recovery, no duplicate sidebar history/import, no dashboard create button.
+Prior browser checks: project creation, CSV import, review persistence after reload, history restore, trash restore, desktop/mobile layout. Latest decorative galaxy and icon revisions have build/test coverage; no new browser visual pass recorded in this continuation.
+Scope: rename/archive icon controls apply to local project cards. Cloud membership controls remain in Share. No external deployment performed.
+
+2026-11-29 consistency follow-up
+16 automated tests passed, including ownership-based Shared with me grouping.
+Account sidebar no longer stretches with document height; sticky independently scrollable desktop navigation, static mobile navigation.
+Footer visibility controlled by Discover route only. Projects heading includes creation action.
+Science architecture derived from user-supplied diagram; conceptual connections explicitly distinguished from neural layers and implemented browser features.
+Live hosted sharing and a fresh visual browser pass remain unverified in this follow-up.
+
+Project filter and Account placement follow-up:
+17 automated tests passed; category filtering includes all/local/owned/invited distinctions and accessible menu markup.
+Menu opens on mouse hover and supports click/touch, arrow keys, Escape and selection state.
+Desktop sidebar height is bounded to the viewport, with Account anchored at its bottom; mobile retains natural-height navigation.
+Production build passed. No new browser visual check recorded for this follow-up.
+
+Science redesign and selected-only project views:
+17 automated tests passed. All projects combines available cards without shared-category headings or sign-in prompts; owned/invited sections remain hidden until selected.
+Browser verified: default Projects visibility, Shared with me selection, return to All projects, architecture click and arrow-key navigation; no console errors observed.
+Science desktop width 1425/scrollWidth 1425. Mobile width 375/scrollWidth 375 after correcting workspace sizing. Temporary viewport reset and test tabs closed.
+Production build regenerated after the responsive fix.
+
+Demo sharing categories and Discover/Science design update:
+18 tests pass; production build passes. Added category tests for PMS (invited), EB-PMS (owned), EB (local), demo labels and replacement role icons. Demo categorization changes display only; no cloud ownership or access was modified.
+Browser verified both sharing filters and role labels, Science chapter navigation and desktop evidence panels. Discover flowchart replaces the classification-axes strip. Mobile Discover and Science both have clientWidth=375 and scrollWidth=375. No browser console errors observed. Temporary viewport reset and preview tab closed.
