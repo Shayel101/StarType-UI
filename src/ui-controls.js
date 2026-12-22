@@ -73,8 +73,8 @@ export function setupDraggableAgent(button, open) {
   }
   restore();
   window.addEventListener("resize", restore);
-  button.title = "Open Agent · Drag to move · Alt + arrow keys to reposition";
-  button.setAttribute("aria-label", "Open Agent");
+  button.title = "Open Astropedia · Drag to move · Alt + arrow keys to reposition";
+  button.setAttribute("aria-label", "Open Astropedia");
   button.onpointerdown = (e) => {
     if (e.button !== 0 || !e.isPrimary) return;
     const r = button.getBoundingClientRect();

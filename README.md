@@ -18,8 +18,8 @@ Open the local address printed by Vite. For a production check, run `npm run bui
 ## What works immediately
 
 - Gradient, dark and white themes through an icon menu with a hover label.
-- Compact draggable Agent button with a right-side panel; Alt + arrow keys also reposition the button.
-- Discover collaboration diagram and a Share button in the top-right header.
+- Compact draggable Astropedia button with a right-side panel; Alt + arrow keys also reposition the button.
+- Mission collaboration diagram and a Share button in the top-right header.
 - Interactive phase folding, raw photometry, Lomb–Scargle period search and phase-bin residuals. Plot controls support zoom, pan, hover and PNG export.
 - CSV, TSV, TXT, JSON and scalar FITS binary-table uploads, plus ZIP archives of those formats.
 - Persistent datasets in IndexedDB, review decisions in browser storage, and export/import of a research bundle with a SHA-256 checksum.
@@ -133,7 +133,7 @@ The database integration uses [Supabase database functions](https://supabase.com
 - `src/storage.js` — local persistence
 - `src/collaboration.js` — projects, invitations, synchronization and conflict handling
 - `src/project-state.js` — shared document validation
-- `src/ui-controls.js` — appearance menu and draggable Agent
+- `src/ui-controls.js` — appearance menu and draggable Astropedia
 - `supabase/collaboration.sql` — collaboration schema, permissions and database functions
 - `tests/collaboration.test.js` — PostgreSQL access and revision tests
 - `server/worker.js` — authenticated AI endpoint
@@ -158,7 +158,7 @@ Scientific scope and study counts come from the supplied StarType presentations.
 
 ### Project-first navigation (2026-11-29)
 
-Create projects from Discover. Projects lists three synthetic light-curve demos, the Gaia DR3 catalog-summary demo under Your projects, local research work, and team projects linked to the signed-in account. Inside a project, Import data sits immediately before Analyze with AI; it supports additional files and separate reimports without overwriting the original measurements. The sidebar contains analysis, evaluation, trash and account. History and Share belong to the project toolbar.
+Create projects from Mission. Projects lists three synthetic light-curve demos, the Gaia DR3 catalog-summary demo under Your projects, local research work, and team projects linked to the signed-in account. Inside a project, Import data sits immediately before Discuss with Astropedia; it supports additional files and separate reimports without overwriting the original measurements. The sidebar contains analysis, evaluation, trash and account. History and Share belong to the project toolbar.
 
 Local project cards have icon controls for renaming and archiving. Archived projects can be restored from Projects; archiving does not delete research data. Shared project ownership and member management remain in Share. The cursor-responsive decorative galaxy stays behind content and is disabled for reduced-motion preferences.
 
